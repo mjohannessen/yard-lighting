@@ -166,6 +166,23 @@ what openHAB publishes to `garden/lights/zone/{n}/set`.
 per-file, not derived from the wire protocol, so it has to be edited per
 zone if a zone ever differs.
 
+**Onboard LED (`status_led()`, added 2026-12-02)** — a non-destructive
+"is it alive?" check with the hub box open (the Pico 2 has no power LED;
+this is the user LED on `Pin("LED")`):
+
+| LED | Meaning |
+|---|---|
+| Zone number in short blinks (1–4), then a 2 s pause | Running, and the bridge has sent a command in the last 15 s |
+| Fast flashing (5 per second) | Running, but no command for 15 s: the fail-safe amber pulse is on (bridge stopped, USB data not getting through) |
+| One long 1 s blink, then a pause | Running, but its chip ID isn't in `ZONES` in `main.py` (a new or replacement board) |
+| Dark | No power, or `main.py` isn't running (e.g. left at the REPL by `mpremote`) |
+
+The zone comes from `ZONES` in `main.py`, keyed by the chip ID, which is
+also the USB serial that `/etc/udev/rules.d/99-garden-picos.rules` maps to
+`/dev/ttyPICOn`. Each status line also carries `"zone"`, so a board on the
+wrong port shows up as a mismatch between the topic and the field. A
+replacement Pico needs its serial added in both places.
+
 **Deploy:**
 ```bash
 mpremote connect /dev/ttyPICOn cp pico/ws2811.py :ws2811.py
