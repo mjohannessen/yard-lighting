@@ -2,3 +2,9 @@
 *.FCBak
 __pycache__/
 *.pyc
+
+# KiCad local state
+*.kicad_prl
+.history/
+*-backups/
+fp-info-cache
