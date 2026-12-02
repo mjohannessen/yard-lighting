@@ -1,0 +1,11 @@
+Item,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footprint,Type,Assembled by
+1,U1,1,Raspberry Pi,"SC1631 (Pico 2) or SC1633 (Pico 2 W), no headers","Pico 2 / Pico 2 W - Pico 2 or Pico 2 W, soldered by hand by its castellated edges",RaspberryPi_Pico_Common_SMD,SMD,Customer (not placed)
+2,"U2,U3",2,Nexperia,"74AHCT1G125GV,125","74AHCT1G125 - Single buffer, 3-state, TTL inputs (3.3 V in -> 5 V out), SOT-753",SOT-23-5,SMD,PCBWay
+3,"R2,R4",2,Yageo,RC0805FR-0710KL,"10k - 10 k 1% 0805, input pull-down (quiet output while the Pico boots)",R_0805_2012Metric,SMD,PCBWay
+4,"C1,C3",2,Samsung,CL21B104KBCNNNC,"100nF - 100 nF 50 V X7R 0805, decoupling",C_0805_2012Metric,SMD,PCBWay
+5,"R1,R3",2,Yageo,RC2512FK-07100RL,"100R 1W - 100 ohm 1% 1 W 2512, data series resistor (survives 12 V on the data line)",R_2512_6332Metric,SMD,PCBWay
+6,"D1,D4",2,Littelfuse,SMBJ5.0A,"SMBJ5.0A - 600 W unidirectional TVS, 5 V standoff, DATA to GND",D_SMB,SMD,PCBWay
+7,D3,1,Nexperia,"BAT54C,215","BAT54C - Dual Schottky, common cathode: ORs VBUS and 5V IN into V5L (shifter supply)",SOT-23,SMD,PCBWay
+8,"C2,C4",2,Samsung,CL21A106KAYNNNE,"10uF - 10 uF 25 V X5R 0805, bulk decoupling",C_0805_2012Metric,SMD,PCBWay
+9,D2,1,onsemi,SS14,SS14 - 1 A 40 V Schottky: 5V IN -> Pico VSYS (no back-feed into USB),D_SMA,SMD,PCBWay
+10,J1,1,Phoenix Contact,"1803303 (header MC 1,5/5-G-3,81) + 1803604 (plug MC 1,5/5-ST-3,81)","LED OUT / 5V IN - Pluggable 3.81 mm 5-way: 1 DATA1, 2 GND, 3 DATA2, 4 GND, 5 5V IN","PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",THT,Customer (not placed)
